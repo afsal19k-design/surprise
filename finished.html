@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dear Comrade 🫂🫶</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+
+body{
+overflow:hidden;
+color:pink;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#ffdde1);
+background-size:400% 400%;
+animation:romanticBG 15s ease infinite;
+}
+
+@keyframes romanticBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.section{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transform:translateX(100px);
+transition:all 0.8s ease;
+pointer-events:none;
+text-align:center;
+padding:20px;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+}
+
+.active{
+opacity:1;
+transform:translateX(0);
+pointer-events:auto;
+}
+
+h1,h2{
+margin-bottom:20px;
+text-shadow:0 0 10px rgba(255,255,255,0.6),
+0 0 20px rgba(255,192,203,0.8);
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4f81;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ffe6ec;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:20px;
+margin:10px;
+}
+
+#countdown{font-size:28px;margin-top:20px;}
+
+video{
+border-radius:20px;
+box-shadow:0 0 25px rgba(255,105,180,0.7);
+margin-top:20px;
+max-width:90%;
+}
+
+/* HEARTS */
+.heart{
+position:absolute;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* FIREWORK */
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+/* CERTIFICATE */
+.certificate-wrapper{
+margin-top:20px;
+padding:8px;
+border-radius:25px;
+background:linear-gradient(45deg,gold,#ffd700,#ffec8b);
+box-shadow:0 0 20px rgba(255,215,0,0.7);
+}
+
+.certificate{
+background:white;
+color:#ff4f81;
+padding:40px;
+border-radius:20px;
+width:320px;
+position:relative;
+}
+
+.seal{
+position:absolute;
+bottom:-20px;
+right:-20px;
+background:gold;
+color:white;
+width:80px;
+height:80px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+transform:scale(0);
+animation:stamp 1s forwards 0.5s;
+box-shadow:0 0 15px gold;
+}
+
+@keyframes stamp{
+to{transform:scale(1) rotate(-10deg);}
+}
+
+#reasonText{
+transition:all 0.5s ease;
+font-size:22px;
+margin-top:10px;
+opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="countdownPage" class="section active">
+<h1>Birthday Countdown 🌎</h1>
+<div id="countdown"></div>
+</div>
+
+<div id="welcome" class="section">
+<h1>Happy Birthday My Love 💋🧿</h1>
+<button onclick="next('game')">Start Surprise</button>
+</div>
+
+<div id="game" class="section">
+<h2>Do you love me? 🫣</h2>
+<div style="position:relative;height:200px;width:300px;">
+<button onclick="next('timeline')" style="position:absolute;left:20px;">Yes 🥰</button>
+<button id="noBtn" style="position:absolute;left:150px;top:50px;">No 😞</button>
+</div>
+<p id="funnyMsg"></p>
+</div>
+
+<div id="timeline" class="section">
+<h2>Namma Memories laam nyabagam irukka 🫰👀</h2>
+<p>Office la record mudikkama onna irunthom eh 💖</p>
+<p>First Chat 📱</p>
+<p>First Fight 😅</p>
+<p>Farewell anniku antha adi🤐</p>
+<p>Coding class maadi la sandai mudinju antha hug🤗</p>
+<p>Namma first ride 🫶</p>
+<p>First kiss💋</p>
+<p>Silly Fights 😅</p>
+<p>First video call 😽</p>
+<p>First gift nee enakku kuduthathu 🎁</p>
+<p>Bio period la sight adichathu 👀</p>
+<p>Ithula ethu laam madam ku nyabagam irukku?🫣 </p>
+<button onclick="next('question')">Next oru question </button>
+</div>
+
+<div id="question" class="section">
+<h2>Where was our first date?</h2>
+<input id="answer">
+<button onclick="checkAnswer()">Submit</button>
+</div>
+
+<!-- VIDEO (FIXED ONLY THIS PART) -->
+<div id="videoPage" class="section">
+<h2>You are my world 🌎</h2>
+
+<video id="loveVideo" width="320" controls>
+  <source src="lovevideo.mp4" type="video/mp4">
+  
+</video>
+
+<br>
+<button onclick="playVideo()">Play Video 🎥</button>
+<button onclick="next('reasons')">Next</button>
+</div>
+
+<div id="reasons" class="section">
+<h2>Why I Love You 🫶</h2>
+<p id="reasonText"></p>
+<button onclick="randomReason()">Show Reasons</button>
+<button onclick="next('hug')">Next</button>
+</div>
+
+<div id="hug" class="section">
+<h2>Click for Hug 🫂🤗</h2>
+<button onclick="hug()">Hug Me</button>
+<button onclick="next('letter')">Next</button>
+</div>
+
+<div id="letter" class="section">
+<h2>For My Sweetheart 💌</h2>
+<p id="typed"></p>
+<button onclick="next('proposal')">Final Surprise</button>
+</div>
+
+<div id="proposal" class="section">
+<h1>Let me be your Comrade? 💍</h1>
+<button onclick="showCertificate()">YES 🧿</button>
+</div>
+
+<div id="certificatePage" class="section">
+<h2>Love Certificate 🫶</h2>
+<input id="herNameInput" placeholder="Enter Your Name ♥️" oninput="updateName()">
+
+<div class="certificate-wrapper">
+<div class="certificate" id="certBox">
+<p>This certifies that</p>
+<h1 id="certName">Your Love ❤️</h1>
+<p>is officially Afsal's Forever Favourite Person ♾️🫶</p>
+<p>Date: 26-05-2026</p>
+<div class="seal">Forever</div>
+</div>
+</div>
+
+<button onclick="downloadCertificate()">Download Certificate 📥</button>
+</div>
+
+<script>
+function next(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==="welcome"){document.getElementById("bgMusic").play();}
+if(id==="letter"){startTyping();}
+}
+
+function playVideo(){
+document.getElementById("loveVideo").play();
+}
+
+var target=new Date("May 17, 2026 00:00:00").getTime();
+var x=setInterval(function(){
+var now=new Date().getTime();
+var distance=target-now;
+if(distance<=0){clearInterval(x);next("welcome");return;}
+var days=Math.floor(distance/(1000*60*60*24));
+document.getElementById("countdown").innerHTML=days+" days left 🌎";
+},1000);
+
+const noBtn=document.getElementById("noBtn");
+const funnyMsg=document.getElementById("funnyMsg");
+
+const funnyTexts=[
+"Wrong button di ",
+"No escapes 😌",
+"Yes dhaan correct 😎",
+"No laam solla koodathu😏",
+"Ithaan last chance yes sollu🫠",
+"Unakku yes mattum thaan option!!🙂‍↔️",
+"Yes sollu thangoo🙁"
+];
+
+let msgIndex=0;
+
+noBtn.addEventListener("mouseover",function(){
+noBtn.style.left=Math.random()*200+"px";
+noBtn.style.top=Math.random()*150+"px";
+funnyMsg.innerText=funnyTexts[msgIndex];
+msgIndex=(msgIndex+1)%funnyTexts.length;
+});
+
+function checkAnswer(){
+if(document.getElementById("answer").value.trim().toLowerCase()=="avini"){
+next('videoPage');
+}else{alert("Wrong 😜");}
+}
+
+const reasons=[
+"Your smile 😍","Your care 🫀","Your support 💕","Your trust 💎","Your laugh 🤍",
+"Your eyes 👀 ","Your voice 🥰","Your lips 💋","Your hugs 🫂","Your kisses 😘 ",
+"Your comfort 🫶","Your Touch 🧿","Your everything 🌎"
+];
+
+let reasonIndex=0;
+
+function randomReason(){
+const box=document.getElementById("reasonText");
+box.style.opacity="0";
+setTimeout(()=>{
+box.innerText=reasons[reasonIndex];
+box.style.opacity="1";
+reasonIndex=(reasonIndex+1)%reasons.length;
+},300);
+}
+
+function hug(){
+for(let i=0;i<75;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="🫂";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+}
+
+let text="Happy Birthday Baby...💋🫀You are my forever and ever ♾️ Love you so much 🫶💋🫂🧿🌎🫀";
+let i=0;
+
+function startTyping(){
+document.getElementById("typed").innerHTML="";
+i=0;
+type();
+}
+
+function type(){
+if(i<text.length){
+document.getElementById("typed").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+
+function showCertificate(){
+for(let i=0;i<70;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left="50%";
+f.style.top="50%";
+f.style.setProperty('--x',(Math.random()*400-200)+"px");
+f.style.setProperty('--y',(Math.random()*400-200)+"px");
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+setTimeout(()=>next('certificatePage'),800);
+}
+
+function updateName(){
+const name=document.getElementById("herNameInput").value;
+document.getElementById("certName").innerText=
+name.trim()===""?"Your Love 🫀":name+" 🫀";
+}
+
+function downloadCertificate(){
+let content=document.getElementById("certBox").outerHTML;
+let html=`<html><head><title>Love Certificate</title>
+<style>
+body{display:flex;justify-content:center;align-items:center;height:100vh;background:#ffe6ec;font-family:Segoe UI;}
+${document.querySelector("style").innerHTML}
+</style></head><body>${content}</body></html>`;
+let blob=new Blob([html],{type:"text/html"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="Love_Certificate.html";
+a.click();
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="🩷";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},1500);
+
+</script>
+
+</body>
+</html>
